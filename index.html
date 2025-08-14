@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daily Driver</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app">
+        <header>
+            <h1>Daily Driver</h1>
+            <nav class="view-switcher">
+                <button id="daily-view-btn" class="active">Today</button>
+                <button id="weekly-view-btn">Week</button>
+            </nav>
+        </header>
+
+        <main>
+            <div id="daily-view" class="view active">
+                <div class="date-header">
+                    <h2 id="current-date"></h2>
+                </div>
+                <div class="add-task">
+                    <input type="text" id="new-task-input" placeholder="Add a new task...">
+                    <select id="recurrence-select">
+                        <option value="none">One-time</option>
+                        <option value="daily">Daily</option>
+                        <option value="weekdays">Weekdays (Mon-Fri)</option>
+                        <option value="weekly">Weekly</option>
+                        <optgroup label="Specific Days">
+                            <option value="monday">Mondays</option>
+                            <option value="tuesday">Tuesdays</option>
+                            <option value="wednesday">Wednesdays</option>
+                            <option value="thursday">Thursdays</option>
+                            <option value="friday">Fridays</option>
+                            <option value="saturday">Saturdays</option>
+                            <option value="sunday">Sundays</option>
+                        </optgroup>
+                        <optgroup label="Common Patterns">
+                            <option value="mon-wed-fri">Mon/Wed/Fri</option>
+                            <option value="tue-thu">Tue/Thu</option>
+                            <option value="mon-thu">Mon-Thu</option>
+                            <option value="weekends">Weekends</option>
+                        </optgroup>
+                    </select>
+                    <button id="add-task-btn">Add</button>
+                </div>
+                <div class="task-list" id="daily-tasks"></div>
+            </div>
+
+            <div id="weekly-view" class="view">
+                <div class="week-header">
+                    <button id="prev-week">&lt;</button>
+                    <h2 id="week-range"></h2>
+                    <button id="next-week">&gt;</button>
+                </div>
+                <div class="weekly-grid" id="weekly-grid"></div>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
